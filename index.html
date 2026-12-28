@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An offline, browser-based password strength analyzer and secure password generator.">
+  <title>SYCO | Password Security Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SYCO home"><span class="brand-mark">S</span><span>SYCO<span class="muted"> / SECURITY LAB</span></span></a>
+      <span class="status"><i></i> LOCAL MODE · OFFLINE</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">CYBERSECURITY TOOLKIT / 001</p>
+      <h1>Password <span>Security</span><br>Analyzer</h1>
+      <p class="lead">Check password strength locally in your browser. Nothing is uploaded or stored.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="analyzer-title">
+      <div class="panel-heading">
+        <div><p class="eyebrow">01 / ANALYSIS</p><h2 id="analyzer-title">Test a password</h2></div>
+        <span class="tag">PRIVATE BY DESIGN</span>
+      </div>
+      <label for="password">Enter a password</label>
+      <div class="password-row">
+        <input id="password" type="password" autocomplete="off" spellcheck="false" placeholder="Type a password to analyze">
+        <button id="toggle-visibility" class="secondary" type="button">Show</button>
+      </div>
+      <div class="meter" aria-label="Password strength"><div id="meter-fill"></div></div>
+      <div class="strength-line"><strong id="strength">Waiting for input</strong><span id="score">0 / 5</span></div>
+      <ul id="checks" class="checks">
+        <li data-check="length">At least 12 characters</li>
+        <li data-check="upper">Uppercase letter (A–Z)</li>
+        <li data-check="lower">Lowercase letter (a–z)</li>
+        <li data-check="number">Number (0–9)</li>
+        <li data-check="symbol">Special character (!@#$…)</li>
+      </ul>
+      <p id="feedback" class="feedback" aria-live="polite">Your password is analyzed only on this device.</p>
+      <p class="privacy-note">Privacy note: do not enter a password you currently use on an important account. This educational tool is not a guarantee of account security.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="generator-title">
+      <div class="panel-heading">
+        <div><p class="eyebrow">02 / GENERATION</p><h2 id="generator-title">Generate a password</h2></div>
+        <span class="tag">ON-DEVICE</span>
+      </div>
+      <div class="range-row"><label for="length">Password length</label><output id="length-value" for="length">20</output></div>
+      <input id="length" type="range" min="12" max="40" value="20">
+      <div class="options">
+        <label><input id="include-upper" type="checkbox" checked> Uppercase</label>
+        <label><input id="include-lower" type="checkbox" checked> Lowercase</label>
+        <label><input id="include-numbers" type="checkbox" checked> Numbers</label>
+        <label><input id="include-symbols" type="checkbox" checked> Symbols</label>
+      </div>
+      <div class="generated-row">
+        <output id="generated" aria-live="polite">Click Generate to create a password</output>
+        <button id="copy" class="secondary" type="button" disabled>Copy</button>
+      </div>
+      <button id="generate" class="primary" type="button">Generate secure password</button>
+      <p id="generator-message" class="feedback" aria-live="polite"></p>
+    </section>
+
+    <footer>
+      <p>SYCO Password Security Analyzer · Open-source learning project</p>
+      <p>Runs locally. No tracking. No network requests.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
